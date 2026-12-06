@@ -46,6 +46,8 @@ extern void WriteJSON(const std::string& topLevel, nlohmann::json& json, bool re
 // CAPRSWriterThread -- a separate class that owns the actual APRS-IS
 // socket -- is what needs to call this directly, the same reasoning
 // DStarGateway's writeJSONLinking/Unlinked/Failed already established.
-extern void writeJSONLink(const std::string& action, const std::string& reason);
+// server is the APRS-IS server's name from its login reply ("T2SYDNEY"),
+// given once logged in.
+extern void writeJSONLink(const std::string& action, const std::string& reason, const std::string& server = "");
 
 #endif

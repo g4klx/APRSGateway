@@ -17,6 +17,7 @@
 		"timestamp": {"$ref": "#/$defs/timestamp"},
 		"action": {"$ref": "#/$defs/action"},
 		"reason": {"$ref": "#/$defs/reason"},
+		"server": {"type": "string"},
 		"required": ["timestamp", "action"]
 	}
 }
