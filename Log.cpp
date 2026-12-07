@@ -106,7 +106,7 @@ void WriteJSON(const std::string& topLevel, nlohmann::json& json, bool retain)
 	}
 }
 
-void writeJSONLink(const std::string& action, const std::string& reason)
+void writeJSONLink(const std::string& action, const std::string& reason, const std::string& server)
 {
 	nlohmann::json json;
 
@@ -114,6 +114,8 @@ void writeJSONLink(const std::string& action, const std::string& reason)
 	json["action"]    = action;
 	if (!reason.empty())
 		json["reason"] = reason;
+	if (!server.empty())
+		json["server"] = server;
 
 	WriteJSON("link", json, true);
 }

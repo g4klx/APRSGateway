@@ -285,11 +285,21 @@ bool CAPRSWriterThread::connect()
 
 	LogMessage("Response from APRS server: %s", CUtils::rtrim(serverResponse).c_str());
 
+	// "# logresp W0CHP-Z verified, server T2SYDNEY": the server it landed on
+	std::string server;
+	std::string::size_type pos = serverResponse.find(", server ");
+	if (pos != std::string::npos) {
+		server = CUtils::rtrim(serverResponse.substr(pos + 9U));
+		std::string::size_type end = server.find_first_of(" ,");
+		if (end != std::string::npos)
+			server = server.substr(0U, end);
+	}
+
 	if (serverResponse.find("unverified") != std::string::npos) {
 		LogWarning("APRS-IS login was not verified -- check the configured passcode");
-		writeJSONLink("failed", "unverified");
+		writeJSONLink("failed", "unverified", server);
 	} else {
-		writeJSONLink("linking", "");
+		writeJSONLink("linking", "", server);
 	}
 
 	LogMessage("Connected to the APRS server");
